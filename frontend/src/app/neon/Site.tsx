@@ -1,6 +1,24 @@
 import Link from "next/link";
 import { Logo } from "./Artwork";
+import {
+  HomeIcon,
+  BriefcaseIcon,
+  CameraIcon,
+  BookOpenIcon,
+  MusicalNoteIcon,
+  LinkIcon,
+} from "@heroicons/react/24/outline";
 import "./site.css";
+
+const navigation = [
+  ["/", "home", HomeIcon],
+  ["/work", "work", BriefcaseIcon],
+  ["/photography", "photography", CameraIcon],
+  ["/shelf", "shelf", BookOpenIcon],
+  ["/music", "music", MusicalNoteIcon],
+  ["/links", "links", LinkIcon],
+] as const;
+
 export default function Site({
   page,
   children,
@@ -14,18 +32,19 @@ export default function Site({
         <Link className="brand" href="/" aria-label="naqi home">
           <Logo />
         </Link>
-        <nav>
-          {["/", "/work", "/photography", "/shelf", "/music", "/links"].map(
-            (path) => (
-              <Link
-                key={path}
-                href={path}
-                aria-current={path === page ? "page" : undefined}
-              >
-                {path.slice(1) || "home"}
-              </Link>
-            ),
-          )}
+        <nav aria-label="main">
+          {navigation.map(([path, label, Icon]) => (
+            <Link
+              key={path}
+              href={path}
+              aria-label={label}
+              title={label}
+              aria-current={path === page ? "page" : undefined}
+            >
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          ))}
         </nav>
       </header>
       <main id="main-content">{children}</main>
