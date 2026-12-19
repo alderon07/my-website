@@ -1,16 +1,8 @@
-import React from "react";
-import dynamic from "next/dynamic";
-import Navbar from "./components/navbar/Navbar";
-import Intro from "./components/intro/Intro";
-import Footer from "./components/footer/Footer";
+import Link from "next/link";
+import Site from "@/app/neon/Site";
+import Image from "next/image";
+import { Camera, ShelfArt } from "./neon/Artwork";
 import { getSiteUrl } from "./site";
-
-// Dynamic imports for below-fold sections to reduce initial bundle size
-const About = dynamic(() => import("./components/about/About"));
-const Skills = dynamic(() => import("./components/skills/Skills"));
-const Work = dynamic(() => import("./components/work/Work"));
-const Projects = dynamic(() => import("./components/projects/Projects"));
-
 export default function Home() {
   const siteUrl = getSiteUrl();
   const sameAs = [
@@ -78,17 +70,74 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="flex flex-col font-mono min-h-screen bg-cyber-black">
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          <Intro />
-          <About />
-          <Skills />
-          <Work />
-          <Projects />
-        </main>
-        <Footer />
-      </div>
+      <Site page="/">
+        <section className="hero">
+          <article>
+            <small>✦ Player 01 / Full stack engineer</small>
+            <h1>Hey, I’m Naqi.</h1>
+            <p className="lead">
+              I build software at Haley Marketing. After work, I’m usually
+              behind a camera, playing guitar, or in a team fight on Summoner’s
+              Rift.
+            </p>
+            <div className="actions">
+              <Link href="/work" className="pill">
+                See my work ↗
+              </Link>
+              <Link href="/shelf" className="">
+                Explore my shelf →
+              </Link>
+            </div>
+          </article>
+          <div className="visual">
+            <Image
+              src="/me-square.jpg"
+              alt="Naqi"
+              width={900}
+              height={900}
+              priority
+            />
+            <div className="tag">● Naqi / @alderon07</div>
+          </div>
+        </section>
+        <div className="bar">
+          <h2>Beyond the code</h2>
+          <small>03 collections</small>
+        </div>
+        <div className="tiles">
+          <Link href="/photography" className="tile">
+            <Camera />
+            <span>Photography</span>
+            <i>↗</i>
+          </Link>
+          <Link href="/shelf" className="tile">
+            <ShelfArt />
+            <span>My shelf</span>
+            <i>↗</i>
+          </Link>
+          <Link href="/music" className="tile">
+            <div className="discArt" aria-hidden="true">
+              <div className="vinyl">
+                <div className="sticker"></div>
+              </div>
+            </div>
+            <span>Music</span>
+            <i>↗</i>
+          </Link>
+        </div>
+        <div className="bar">
+          <h2>Selected work</h2>
+          <Link href="/work" className="">
+            All work →
+          </Link>
+        </div>
+        <Link className="row" href="https://cosmicindex.dev">
+          <small>01</small>
+          <strong>Cosmic Index</strong>
+          <span>Next.js · Turso</span>
+          <i>↗</i>
+        </Link>
+      </Site>
     </>
   );
 }
