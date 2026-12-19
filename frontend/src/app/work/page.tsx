@@ -80,9 +80,9 @@ export default function Page() {
           <span>Next.js · Turso</span>
           <i>↗</i>
         </Link>
-        <Link className="row" href="https://github.com/alderon07/kv">
+        <Link className="row" href="https://github.com/alderon07/log">
           <small>02</small>
-          <strong>kv</strong>
+          <strong>log</strong>
           <span>Go</span>
           <i>↗</i>
         </Link>
@@ -98,9 +98,9 @@ export default function Page() {
           <span>Go</span>
           <i>↗</i>
         </Link>
-        <Link className="row" href="https://github.com/alderon07/log">
+        <Link className="row" href="https://github.com/alderon07/kv">
           <small>05</small>
-          <strong>log</strong>
+          <strong>kv</strong>
           <span>Go</span>
           <i>↗</i>
         </Link>

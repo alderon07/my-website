@@ -1,9 +1,9 @@
 export const priorityRepos = [
   "cosmic-index",
-  "kv",
+  "log",
   "al",
   "godoit",
-  "log",
+  "kv",
 ];
 
 export const projectHomepages: Partial<Record<string, string>> = {
