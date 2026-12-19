@@ -84,6 +84,7 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85, 90], // Optimized quality settings
     remotePatterns: [
+      { protocol: "https", hostname: "i.scdn.co", pathname: "/image/**", search: "" },
       {
         protocol: 'https',
         hostname: 'raw.githubusercontent.com',

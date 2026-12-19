@@ -1,169 +1,96 @@
 "use client";
-
-import React, { useState } from "react";
 import Image from "next/image";
-import Navbar from "../components/navbar/Navbar";
-
-interface Photo {
-  id: number;
-  src: string;
-  alt: string;
-  title?: string;
-}
-
-export default function PhotographyPage() {
-  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
-
-  const photos: Photo[] = [
-    {
-      id: 2,
-      src: "/photography/DSCF0516.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF0516",
-    },
-    {
-      id: 1,
-      src: "/photography/DSCF3789.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF3789",
-    },
-    {
-      id: 3,
-      src: "/photography/DSCF1596.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF1596",
-    },
-    {
-      id: 4,
-      src: "/photography/DSCF0161.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF0161",
-    },
-    {
-      id: 6,
-      src: "/photography/DSCF4719.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF4719",
-    },
-    {
-      id: 5,
-      src: "/photography/DSCF3969.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF3969",
-    },
-
-    {
-      id: 7,
-      src: "/photography/DSCF4764.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF4764",
-    },
-    {
-      id: 8,
-      src: "/photography/DSCF4803.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF4803",
-    },
-    {
-      id: 9,
-      src: "/photography/DSCF5028.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF5028",
-    },
-    {
-      id: 11,
-      src: "/photography/DSCF0537.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF0537",
-    },
-    {
-      id: 10,
-      src: "/photography/IMG_0041.jpg",
-      alt: "Photography by Naqi",
-      title: "Sasha",
-    },
-    {
-      id: 12,
-      src: "/photography/DSCF4807.jpg",
-      alt: "Photography by Naqi",
-      title: "DSCF4807",
-    },
-  ];
-
+import { useRef, useState } from "react";
+import Site from "../neon/Site";
+import { groups, photos } from "../neon/data";
+export default function Gallery() {
+  const [filter, setFilter] = useState("All"),
+    [index, setIndex] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const list = photos.filter((p) => filter === "All" || p.group === filter);
+  const current = list[index];
+  function step(n: number) {
+    setIndex((i) => (i + n + list.length) % list.length);
+  }
   return (
-    <>
-      <Navbar />
-      <div className="min-h-screen py-8 px-4 md:px-8">
-        {/* Header */}
-      <div className="mb-12 text-center animate-fade-in">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold mb-4 pb-6 bg-gradient-to-r from-emerald-700 via-teal-600 to-amber-700 dark:from-rose-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent">
-          Photography
-        </h1>
-        <p className="text-lg text-stone-700 dark:text-slate-400 max-w-2xl mx-auto">
-          Some of my favorite photos.
+    <Site page="/photography">
+      <div className="intro">
+        <small>02 / Through my lens</small>
+        <h1>Photography</h1>
+        <p className="lead">
+          Sometimes it’s the whole landscape. Sometimes it’s the little orange
+          frog hiding in the moss.
         </p>
       </div>
-
-      {/* Photo Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-scale-in">
-        {photos.map((photo) => (
-          <div
-            key={photo.id}
-            className="group relative aspect-square overflow-hidden rounded-2xl cursor-pointer bg-slate-200 dark:bg-slate-800 hover:shadow-2xl transition-all duration-300 hover:scale-105"
-            onClick={() => setSelectedPhoto(photo)}
+      <div className="bar">
+        <a href="https://naqi.darkroom.com/">Print shop ↗</a>
+        <small>{list.length} photographs</small>
+      </div>
+      <div className="actions">
+        {groups.map((g) => (
+          <button
+            key={g}
+            className={"chip " + (g === filter ? "chosen" : "")}
+            aria-pressed={g === filter}
+            onClick={() => {
+              setIndex(0);
+              setFilter(g);
+            }}
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              className="object-cover group-hover:scale-110 transition-transform duration-500"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              {photo.title && (
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-white font-medium text-lg">{photo.title}</p>
-                </div>
-              )}
-            </div>
-          </div>
+            {g}
+          </button>
         ))}
       </div>
-
-      {/* Lightbox Modal */}
-      {selectedPhoto && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 animate-fade-in"
-          onClick={() => setSelectedPhoto(null)}
-        >
+      <br />
+      <div className="gallery">
+        {list.map((p) => (
           <button
-            className="absolute top-4 right-4 text-white text-5xl hover:text-gray-300 transition-colors z-10 w-12 h-12 flex items-center justify-center"
-            onClick={() => setSelectedPhoto(null)}
-            aria-label="Close"
+            className="photo in"
+            key={p.src}
+            onClick={() => {
+              setIndex(list.indexOf(p));
+              dialog.current?.showModal();
+            }}
           >
-            ×
-          </button>
-          <div className="relative max-w-7xl max-h-[90vh] w-full h-full">
             <Image
-              src={selectedPhoto.src}
-              alt={selectedPhoto.alt}
+              src={p.src}
+              alt={p.alt}
               fill
-              className="object-contain"
-              sizes="90vw"
-              quality={90}
+              sizes="(max-width:760px) 45vw, 390px"
             />
-          </div>
-          {selectedPhoto.title && (
-            <div className="absolute bottom-8 left-0 right-0 text-center">
-              <p className="text-white text-xl font-medium">
-                {selectedPhoto.title}
-              </p>
-            </div>
-          )}
-        </div>
-      )}
+          </button>
+        ))}
       </div>
-    </>
+      <dialog
+        ref={dialog}
+        aria-label="photo viewer"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
+      >
+        <Image
+          className="in"
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          width={1920}
+          height={1280}
+          sizes="90vw"
+        />
+        <div className="bar">
+          <button aria-label="previous" onClick={() => step(-1)}>
+            ←
+          </button>
+          <span>
+            {index + 1}/{list.length} · {current.alt}
+          </span>
+          <button aria-label="next" onClick={() => step(1)}>
+            →
+          </button>
+          <button onClick={() => dialog.current?.close()}>close ×</button>
+        </div>
+      </dialog>
+    </Site>
   );
 }
-

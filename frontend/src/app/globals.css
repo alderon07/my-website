@@ -517,3 +517,13 @@
     0 0 30px rgba(0, 240, 255, 0.3);
 }
 
+
+/* Shared typefaces for every route, including the Spotify callback. */
+body {
+  --type-sans: var(--space), system-ui, sans-serif;
+  --type-mono: var(--jetbrains-font), ui-monospace, monospace;
+  font-family: var(--type-sans);
+}
+code, pre, kbd, samp {
+  font-family: var(--type-mono);
+}

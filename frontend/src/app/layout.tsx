@@ -1,24 +1,18 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Orbitron, JetBrains_Mono, Nabla } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { PostHogProvider } from "./providers/PostHogProvider";
 import { SITE_NAME, getSiteUrl } from "./site";
 import "./globals.css";
 
-const orbitron = Orbitron({
-  variable: "--orbitron-font",
+const space = Space_Grotesk({
+  variable: "--space",
   subsets: ["latin"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--jetbrains-font",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const nabla = Nabla({
-  variable: "--nabla-font",
   subsets: ["latin"],
   display: "swap",
 });
@@ -129,11 +123,9 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body
-        className={`${orbitron.variable} ${jetbrainsMono.variable} ${nabla.variable} font-mono antialiased`}
+        className={`${space.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        <PostHogProvider>
-          {children}
-        </PostHogProvider>
+        <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   );
