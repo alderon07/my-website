@@ -1,8 +1,8 @@
 export const shelf = [
   [
     "Games",
-    "One more quest",
-    "Give me a good story and I’ll spend hours on side quests. Some nights, though, I just want the chaos of a five-on-five team fight.",
+    "Games I love",
+    "A few of my favourite video games and board games.",
   ],
   [
     "Movies",
@@ -16,18 +16,18 @@ export const shelf = [
   ],
   [
     "Books",
-    "On my nightstand",
-    "What I’m reading and the passages I want to keep.",
+    "From my bookshelf",
+    "My favourites from all the books I’ve read so far.",
   ],
   [
     "Anime",
-    "Stories that stay with me",
-    "A rebellion, a wandering healer, and two siblings trying to survive a war. These are three of my favorite stories in anime.",
+    "Anime I love",
+    "A few of my favourite anime series and films.",
   ],
   [
     "Manga",
-    "Between panels",
-    "From the battles in Berserk to the quiet moments in Three Days of Happiness, these are the stories I keep coming back to.",
+    "Manga I love",
+    "A few of my favourite manga and manhwa.",
   ],
 ];
 export const groups = ["All", "Places", "Wildlife", "Plants"];
