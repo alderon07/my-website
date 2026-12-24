@@ -44,7 +44,7 @@ export default function About() {
                 <span className="text-cyber-lime"> TypeScript</span>,{" "}
                 <span className="text-cyber-cyan">Go</span>, and{" "}
                 <span className="text-cyber-pink">Next.js</span>. By night, I&apos;m jamming on my 🎸
-                guitar, belting out karaoke hits, or using my camera to capture
+                guitar, singing, or using my camera to capture
                 moments that catch my eye 📸
               </p>
 

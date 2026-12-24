@@ -8,7 +8,7 @@ export default function Music() {
         <small>04 / Listening room</small>
         <h1>Music</h1>
         <p className="lead">
-          I play guitar and I’ll take any excuse to sing karaoke. My own
+          I play guitar and love to sing. My own
           releases will live here. For now, here’s what I’m listening to.
         </p>
       </div>
